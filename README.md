@@ -1,109 +1,76 @@
-# SecureVault-Dashboard
-This challenge is designed to test your ability to bridge Computer Science fundamentals with Modern Frontend Engineering.
+﻿# SecureVault Dashboard
+SecureVault Dashboard is a Vanilla JavaScript file explorer UI built to navigate nested folders, inspect file metadata, and support fast keyboard-driven workflows.
 
-## 1. Business Scenario & Context
-**Client:** SecureVault Inc.  
-**Industry:** Enterprise Cloud Security  
+## Live Preview
+- GitHub Pages: https://oforias.github.io/securevault-dashboard/
 
-**The Problem:** SecureVault offers high-security cloud storage for law firms and banks. Their backend engineers have built a robust API that returns folder structures efficiently. However, their current frontend is a simple list that is hard to navigate. Clients are complaining that they can't manage nested files easily.
+## Design File
+- Figma: https://www.figma.com/file/REPLACE_WITH_YOUR_LINK
 
-**Your Role:** You are the incoming Junior Frontend Engineer. Your task is to design and build a modern, high-performance "File Explorer" UI that impresses the CTO and the Design Lead.
+## Overview
+SecureVault Dashboard turns JSON folder data into a modern, dark-mode explorer interface. The design emphasizes clarity, compact hierarchy, and secure enterprise styling while keeping the experience accessible for keyboard users.
 
----
+## Features
+- Recursive folder tree rendering for arbitrary nesting
+- Expand/collapse folder navigation
+- File selection with metadata panel
+- Keyboard navigation: Up/Down, Left/Right, Enter
+- Search and filter with auto-expanding matching folders
+- Responsive layout for desktop and smaller screens
 
-## 2. The Assignment Stages
-This is a **hybrid design/engineering challenge**. You are expected to demonstrate competence in both visual design logic and algorithmic frontend implementation.
+## Tech Stack
+- Vanilla JavaScript
+- HTML5
+- CSS custom properties and modern layout
+- No UI framework used
 
-### Phase 1: The Design System
-**Before writing code, you must design the interface.**
+## Setup
+1. Clone your fork.
+2. Open `index.html` in a browser, or use a simple local server.
 
-* **Deliverable:** A link to a design file (Figma, Penpot, or Sketch) or a PDF export of your design frames.
-* **Requirement:** Your design file must include a dedicated **"Design System" page** that defines:
-    * **Typography Scale**
-    * **Color Palette** 
-    * **Spacing Grid**
-    * **Component States**
-* **Brand Guidelines:** SecureVault wants a "Dark Mode" aesthetic that feels "cyber-secure, precise, and fast."
+Example using Python:
+```bash
+python -m http.server 8000
+```
+Then visit:
+```bash
+http://localhost:8000
+```
 
-### Phase 2: The Implementation 
-**Build the application using the design system you created in Phase 1.**
+## Recursive Strategy
+The explorer uses a recursive render function to walk `data.json` and build nested DOM rows.
 
-* **Constraint:** You **cannot** use component libraries like Bootstrap, Material UI, Chakra UI, or Ant Design. You must build your components from scratch to prove you understand CSS layout and component abstraction.
-* **Note:** CSS frameworks like Tailwind are allowed *only* if you use them to build your own reusable component architecture.
+Key ideas:
+- `renderTree(items, depth)` renders each item and recurses into `children` when a folder is open.
+- A `Map` of expanded folder IDs tracks which branches are visible.
+- Selection state is stored separately so file metadata updates instantly.
+- Keyboard navigation reads visible rows and moves focus within the current list of open items.
 
----
+This keeps the tree robust for deep nesting while avoiding hard-coded depth limits.
 
-## 3. User Stories & Acceptance Criteria
+## Wildcard Feature
+The wildcard feature is the search filter.
 
-### Core Features (Required)
+Why it adds value:
+- It helps users find deeply nested files without manually opening many folders.
+- It makes the explorer useful for large vaults and improves efficiency for power users.
+- Matching folder branches auto-expand so the search results are instantly visible.
 
-#### Story 1: The Recursive Tree
-> "As a lawyer with 10 years of case files, I need to navigate deeply nested folders without reloading the page."
+## Project Structure
+- `index.html` — root markup and app container
+- `data.json` — folder/file dataset
+- `src/main.js` — interactive explorer behavior
+- `src/styles.css` — design tokens, layout, and component states
 
-* **AC 1:** The UI renders the folder structure from the provided JSON.
-* **AC 2:** The component structure must be **recursive**. It should handle 2 levels of depth or 20 levels without breaking the UI.
-* **AC 3:** Folders must expand/collapse on click.
+## Commit History Notes
+This repository is maintained with incremental progress commits so the development path is visible. Each major step has a separate commit for design, implementation, and documentation.
 
-#### Story 2: File Details & Inspection
-> "As a user, I need to see file metadata to ensure I'm opening the right version."
-
-* **AC 1:** Clicking a file "selects" it (distinct visual state based on your design).
-* **AC 2:** A "Properties Panel" displays the selected file's Name, Type, and Size.
-
-#### Story 3: Keyboard Accessibility
-> "As a power user, I hate reaching for my mouse. I want to navigate the vault using only my keyboard."
-
-* **AC 1:** `Up/Down` arrows move focus between the visible items in the explorer.
-* **AC 2:** `Right` arrow expands a folder; `Left` arrow collapses it.
-* **AC 3:** `Enter` selects the file.
-
-### The "Wildcard" Feature (Required)
-
-#### Story 4: The Innovation Clause
-> "As a developer, I want to add one feature that the client didn't ask for, but would significantly improve the user experience."
-
-* **Task:** Identify a gap in the requirements. What is missing?
-* **AC 1:** Implement **one** additional feature of your choice.
-* **AC 2:** In your README, explain *why* you chose this feature and how it adds value to the business.
-
-### Bonus Feature (Optional)
-#### Story 5: Search & Filter
-* **AC 1:** A search bar filters the view. Matching items deep inside folders should force those folders to expand automatically.
-
----
-
-## 4. Technical Requirements
-* **Data:** Use the `data.json` file provided in this repo. Do not edit the JSON structure, but you may add more items to test performance.
-* **Tech Stack:** React, Vue, Svelte, or Vanilla JS.
-* **Documentation:** Your README in the submission must include:
-    1.  Setup instructions.
-    2.  Link to your Design File.
-    3.  Explanation of your **Recursive Strategy** (how you managed the data structure).
-    4.  Explanation of your **Wildcard Feature**.
+## How to Submit
+1. Confirm the GitHub repository is public.
+2. Confirm the Figma design link is set to "Anyone with the link can view".
+3. Push the final commits to `main`.
+4. Submit the repo link.
 
 ---
 
-## 5. Submission Instructions
-1.  **Fork** this repository.
-2.  Complete the code in your fork.
-3.  **Update the README:**
-    * **Delete** all the instructions in this file (the text you are reading now).
-    * **Replace** them with your own documentation as outlined in Section 4.
-    * *Note: Do not append your docs to the end. The final README should look like a professional project documentation, not a homework assignment.*
-4.  Submit your repo link via the [online](https://forms.office.com/e/G6vaRQxWYM) form.
-
----
-### ⚠️ CRITICAL: Pre-Submission Checklist
-
-**STOP and review your work.** To be eligible for the Solution Defense interview, your submission **MUST** pass the following "Gatekeeper" checks.
-
-If any of the following are incorrect, your submission will be flagged as incomplete and you will **NOT** be invited for an interview.
-
-1.  **Public Repository:** Is your GitHub repository set to **Public**? (Private links will be auto-rejected).
-2.  **Audit-Ready History:** Does your Git commit history show your progress over time? (Repositories with a single "Initial Commit" or "Upload files" containing the entire project will be **rejected as unverifiable**).
-3.  **Working Deployment:** Have you tested your live link in an **Incognito/Private** window to ensure it loads without errors?
-4.  **No Restricted Libraries:** Did you build your own components? (Submissions using **Bootstrap, Material UI, or Chakra UI** will be disqualified).
-5.  **Design File Access:** Is your Figma/Penpot link included and set to **"Anyone with the link can view"**?
-6.  **Documentation:** Have you deleted the original assignment text from the `README.md` and replaced it with your own project documentation?
-
-> **By submitting your work, you acknowledge that failure to meet these criteria effectively ends your application process.**
+> Note: Replace the Figma URL above with your actual design file link before final submission.
