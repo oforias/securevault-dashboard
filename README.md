@@ -5,7 +5,7 @@ SecureVault Dashboard is a Vanilla JavaScript file explorer UI built to navigate
 - GitHub Pages: https://oforias.github.io/securevault-dashboard/
 
 ## Design File
-- Figma: https://www.figma.com/file/REPLACE_WITH_YOUR_LINK
+- Figma: [Dark mode design system](https://www.figma.com/make/tGkJkZ1oQODTQ159cOycOm/Dark-mode-design-system?t=tczSXAmQ7FW5FDNi-1)
 
 ## Overview
 SecureVault Dashboard turns JSON folder data into a modern, dark-mode explorer interface. The design emphasizes clarity, compact hierarchy, and secure enterprise styling while keeping the experience accessible for keyboard users.
@@ -73,4 +73,3 @@ This repository is maintained with incremental progress commits so the developme
 
 ---
 
-> Note: Replace the Figma URL above with your actual design file link before final submission.
