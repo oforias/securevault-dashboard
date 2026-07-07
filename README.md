@@ -15,6 +15,7 @@ SecureVault Dashboard turns JSON folder data into a modern, dark-mode explorer i
 - Expand/collapse folder navigation
 - File selection with metadata panel
 - Keyboard navigation: Up/Down, Left/Right, Enter
+- Copy file path to clipboard from the properties panel (innovation feature)
 - Search and filter with auto-expanding matching folders
 - Responsive layout for desktop and smaller screens
 
@@ -49,7 +50,15 @@ Key ideas:
 This keeps the tree robust for deep nesting while avoiding hard-coded depth limits.
 
 ## Wildcard Feature
-The wildcard feature is the search filter.
+The wildcard innovation feature is the file path copy action in the properties panel.
+
+Why it adds value:
+- It helps lawyers and security teams share exact file locations without error.
+- It reduces the risk of opening the wrong file when referencing nested paths.
+- It supports audit workflows by making the selected file’s path easy to capture.
+
+## Bonus Feature
+The search/filter bar is implemented as the bonus feature.
 
 Why it adds value:
 - It helps users find deeply nested files without manually opening many folders.

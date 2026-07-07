@@ -71,6 +71,8 @@ function render() {
   treeRoot.addEventListener('click', handleTreeClick);
   const searchInput = app.querySelector('#search-input');
   searchInput.addEventListener('input', handleSearchInput);
+  const detailsPanel = app.querySelector('.details');
+  detailsPanel?.addEventListener('click', handleDetailsClick);
 
   ensureFocusedItem();
 }
@@ -218,8 +220,14 @@ function ensureFocusedItem() {
 }
 
 function renderDetails(item) {
+  const path = getItemPath(treeData, item.id).join(' / ');
   return `
     <div class="detail-card">
+      <div class="detail-row detail-path-row">
+        <span>Path</span>
+        <strong class="path-value"><code>${escapeHtml(path)}</code></strong>
+        <button class="copy-path" type="button" data-action="copy-path" data-path="${escapeHtml(path)}">Copy</button>
+      </div>
       <div class="detail-row"><span>Name</span><strong>${escapeHtml(item.name)}</strong></div>
       <div class="detail-row"><span>Type</span><strong>${escapeHtml(item.type)}</strong></div>
       <div class="detail-row"><span>Size</span><strong>${escapeHtml(item.size || '—')}</strong></div>
@@ -235,6 +243,21 @@ function renderPlaceholder() {
       <p>Use <strong>Arrow</strong> keys to move, <strong>Right</strong> to expand, <strong>Left</strong> to collapse, and <strong>Enter</strong> to select.</p>
     </div>
   `;
+}
+
+function handleDetailsClick(event) {
+  const button = event.target.closest('[data-action="copy-path"]');
+  if (!button) return;
+  const path = button.dataset.path || '';
+  if (!path) return;
+
+  navigator.clipboard.writeText(path).then(() => {
+    const original = button.textContent;
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = original; }, 1200);
+  }).catch(() => {
+    button.textContent = 'Copy';
+  });
 }
 
 function findItemById(items, id) {
@@ -258,6 +281,18 @@ function findParentItem(items, childId, parent = null) {
     }
   }
   return null;
+}
+
+function getItemPath(items, id, path = []) {
+  for (const item of items) {
+    const currentPath = [...path, item.name];
+    if (item.id === id) return currentPath;
+    if (item.children) {
+      const result = getItemPath(item.children, id, currentPath);
+      if (result.length) return result;
+    }
+  }
+  return [];
 }
 
 function itemMatchesFilter(item, query) {
