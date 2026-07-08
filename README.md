@@ -10,7 +10,7 @@ A dark-mode file explorer for enterprise security and legal teams. Built with Va
 
 [https://oforias.github.io/securevault-dashboard/](https://oforias.github.io/securevault-dashboard/)
 
-> Test in an Incognito window to verify the deployment loads cleanly.
+
 
 ---
 
@@ -29,14 +29,19 @@ The design file includes:
 
 ## Setup
 
-The app fetches `data.json` at runtime, so it needs to be served over HTTP — opening `index.html` directly in a browser will fail.
+The app fetches `data.json` at runtime, so it must be served over HTTP — opening `index.html` directly as a file will fail.
 
-**Python (recommended):**
+**Live version (no setup needed):**
+[https://oforias.github.io/securevault-dashboard/](https://oforias.github.io/securevault-dashboard/)
+
+**Run locally:**
+
+Python:
 ```bash
 python -m http.server 8000
 ```
 
-**Node.js:**
+Node.js:
 ```bash
 npx serve .
 ```

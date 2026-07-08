@@ -6,22 +6,14 @@ let focusedId = null;
 let filterQuery = '';
 let visibleItems = [];
 
-// ── Icons ─────────────────────────────────────────────────────────────────────
-// Outline SVGs matching the design system file explorer icons.
-// folder  : classic tab-top folder outline
-// file    : document with folded top-right corner
-// lock    : padlock (used for .sig files to signal sensitivity)
-
 const icons = {
   folder: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M1.5 5.5C1.5 4.948 1.948 4.5 2.5 4.5H6.086C6.351 4.5 6.605 4.605 6.793 4.793L7.207 5.207C7.395 5.395 7.649 5.5 7.914 5.5H13.5C14.052 5.5 14.5 5.948 14.5 6.5V12.5C14.5 13.052 14.052 13.5 13.5 13.5H2.5C1.948 13.5 1.5 13.052 1.5 12.5V5.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
   </svg>`,
-
   file: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M3.5 2.5H9.5L12.5 5.5V13.5C12.5 14.052 12.052 14.5 11.5 14.5H3.5C2.948 14.5 2.5 14.052 2.5 13.5V3.5C2.5 2.948 2.948 2.5 3.5 2.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
     <path d="M9.5 2.5V5.5H12.5" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
   </svg>`,
-
   lock: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="2.5" y="7.5" width="11" height="7" rx="1.5" stroke="currentColor" stroke-width="1.25"/>
     <path d="M5 7.5V5.5C5 3.843 6.343 2.5 8 2.5C9.657 2.5 11 3.843 11 5.5V7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
@@ -29,15 +21,13 @@ const icons = {
   </svg>`,
 };
 
-// .sig files get the lock icon; everything else uses file or folder
 function getIcon(item) {
   if (item.type === 'folder') return icons.folder;
   if (item.name.endsWith('.sig')) return icons.lock;
   return icons.file;
 }
 
-// ── Init ──────────────────────────────────────────────────────────────────────
-
+/* Init */
 async function init() {
   try {
     const response = await fetch('./data.json');
@@ -47,12 +37,9 @@ async function init() {
     app.innerHTML = `<div class="error">Failed to load data. Make sure the app is served from a local or static server.</div>`;
     return;
   }
-
   render();
   document.addEventListener('keydown', handleKeyboardNavigation);
 }
-
-// ── Render ────────────────────────────────────────────────────────────────────
 
 function render() {
   const effectiveExpanded = new Set(expandedIds);
@@ -106,6 +93,7 @@ function render() {
   ensureFocusedItem();
 }
 
+/* Tree rendering */
 function renderTree(items, depth, effectiveExpanded) {
   return items.map(item => {
     const isFolder = item.type === 'folder';
@@ -131,12 +119,7 @@ function renderTree(items, depth, effectiveExpanded) {
          </button>`
       : `<span class="spacer"></span>`;
 
-    const classes = [
-      'tree-row',
-      isSelected ? 'selected' : '',
-      isFocused  ? 'focused'  : '',
-    ].filter(Boolean).join(' ');
-
+    const classes = ['tree-row', isSelected ? 'selected' : '', isFocused ? 'focused' : ''].filter(Boolean).join(' ');
     const nameClass = isFolder ? 'name folder-name' : 'name file-name';
     const meta = isFolder
       ? `<span class="meta dir-badge">DIR</span>`
@@ -154,14 +137,12 @@ function renderTree(items, depth, effectiveExpanded) {
   }).join('');
 }
 
-// ── Event handlers ────────────────────────────────────────────────────────────
-
+/* Event handlers */
 function handleTreeClick(event) {
   const row = event.target.closest('.tree-row');
   if (!row) return;
   const { id: itemId, type: itemType } = row.dataset;
   focusedId = itemId;
-
   if (itemType === 'folder') {
     toggleFolder(itemId);
   } else if (itemType === 'file') {
@@ -185,6 +166,7 @@ function selectFile(itemId) {
   render();
 }
 
+/* Keyboard navigation */
 function handleKeyboardNavigation(event) {
   if (!visibleItems.length) return;
   const idx = focusedId ? visibleItems.indexOf(focusedId) : -1;
@@ -238,14 +220,12 @@ function focusItemByIndex(index) {
 }
 
 function ensureFocusedItem() {
-  // Only initialise focus on first load — never reset during filter/expand
   if (!focusedId) focusedId = visibleItems[0] || null;
   if (!focusedId) return;
   app.querySelector(`.tree-row[data-id="${focusedId}"]`)?.focus({ preventScroll: false });
 }
 
-// ── Detail panel ──────────────────────────────────────────────────────────────
-
+/* Properties panel */
 function renderDetails(item) {
   const pathParts = getItemPath(treeData, item.id);
   const fullPath = pathParts.join(' / ');
@@ -253,7 +233,6 @@ function renderDetails(item) {
 
   return `
     <div class="detail-card">
-
       <div class="detail-header">
         <span class="detail-file-icon">${getIcon(item)}</span>
         <div class="detail-header-text">
@@ -261,9 +240,7 @@ function renderDetails(item) {
           <p class="detail-type-badge">${escapeHtml(item.type === 'folder' ? 'Directory' : ext + ' file')}</p>
         </div>
       </div>
-
       <div class="detail-divider"></div>
-
       <div class="detail-rows">
         <div class="detail-row">
           <span class="detail-label">Size</span>
@@ -274,9 +251,7 @@ function renderDetails(item) {
           <span class="detail-value detail-mono">${escapeHtml(item.id)}</span>
         </div>
       </div>
-
       <div class="detail-divider"></div>
-
       <div class="detail-path-block">
         <div class="detail-path-label">
           <span class="detail-label">Path</span>
@@ -290,7 +265,6 @@ function renderDetails(item) {
         </div>
         <code class="detail-path-value">${escapeHtml(fullPath)}</code>
       </div>
-
     </div>
   `;
 }
@@ -327,8 +301,7 @@ function handleDetailsClick(event) {
   });
 }
 
-// ── Tree utilities ────────────────────────────────────────────────────────────
-
+/* Tree utilities */
 function findItemById(items, id) {
   if (!id) return null;
   for (const item of items) {
