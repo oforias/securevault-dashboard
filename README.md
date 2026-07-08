@@ -19,6 +19,12 @@ SecureVault Dashboard turns JSON folder data into a modern, dark-mode explorer i
 - Search and filter with auto-expanding matching folders
 - Responsive layout for desktop and smaller screens
 
+## Technical Requirements
+- Data: uses the provided `data.json` file without changing its structure.
+- Tech Stack: built with Vanilla JavaScript, HTML5, and CSS only.
+- Documentation: the README includes setup instructions, a design file link, a recursive strategy explanation, and a wildcard feature explanation.
+- No external UI component libraries are used; all components are built from scratch.
+
 ## Tech Stack
 - Vanilla JavaScript
 - HTML5
@@ -26,8 +32,7 @@ SecureVault Dashboard turns JSON folder data into a modern, dark-mode explorer i
 - No UI framework used
 
 ## Setup
-1. Clone your fork.
-2. Open `index.html` in a browser, or use a simple local server.
+1. Open `index.html` in a browser, or serve the folder with a simple local server.
 
 Example using Python:
 ```bash
@@ -73,12 +78,4 @@ Why it adds value:
 
 ## Commit History Notes
 This repository is maintained with incremental progress commits so the development path is visible. Each major step has a separate commit for design, implementation, and documentation.
-
-## How to Submit
-1. Confirm the GitHub repository is public.
-2. Confirm the Figma design link is set to "Anyone with the link can view".
-3. Push the final commits to `main`.
-4. Submit the repo link.
-
----
 
